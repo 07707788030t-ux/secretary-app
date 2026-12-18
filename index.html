@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="سكرتيري الخاص - مساعدك الشخصي">
+<link rel="manifest" href="manifest.webmanifest">
+<title>سكرتيري الخاص</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--text:#f4f7fb;--muted:#aab7c9;--gold:#e6bd70;--line:#29384d;--green:#58c99a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111d30,#080e18 65%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:720px;margin:auto;padding:22px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 22px}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#f0d18e,#a97932);display:grid;place-items:center;color:#172033;font-size:25px;box-shadow:0 8px 25px #0005}
+h1{font-size:21px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px}
+.pill{border:1px solid #3b4b60;border-radius:99px;padding:7px 10px;color:var(--green);font-size:11px}
+.hero{background:linear-gradient(135deg,#1a2b42,#142033);border:1px solid #304158;border-radius:24px;padding:20px;margin-bottom:16px}
+.hero h2{font-size:19px;margin:0 0 8px}.hero p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:15px 0}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;min-height:102px}
+.tile .ico{font-size:23px;margin-bottom:9px}.tile b{display:block;font-size:14px}.tile span{color:var(--muted);font-size:11px;display:block;margin-top:5px}
+.section{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+.section h3{font-size:15px;margin:0 0 13px}
+.row{display:flex;gap:8px}.row input,.section input,.section textarea{width:100%;background:#0c1523;border:1px solid #33445b;border-radius:12px;padding:12px;color:var(--text);font:inherit;font-size:13px;outline:none}
+button{border:0;border-radius:12px;padding:11px 14px;background:var(--gold);color:#172033;font-weight:bold;font-family:inherit;cursor:pointer}
+button.secondary{background:#26364d;color:var(--text);border:1px solid #3a4c64}
+button:active{transform:scale(.98)}
+.task{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.task:last-child{border:0}.task input{width:auto;accent-color:var(--green)}.task.done span{text-decoration:line-through;color:#8492a5}
+.chatbox{background:#0c1523;border:1px solid #33445b;border-radius:14px;padding:13px;min-height:80px;color:#dce6f3;font-size:13px;line-height:1.8;white-space:pre-wrap}
+.hint{font-size:11px;color:var(--muted);line-height:1.7;margin-top:10px}
+footer{text-align:center;color:#7f8da1;font-size:10px;margin:22px 0 0}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">✦</div><div><h1>سكرتيري الخاص</h1><div class="sub">مساعدك الشخصي اليومي</div></div></div><div class="pill">نسخة تجريبية</div></header>
+<section class="hero"><h2>أهلاً بك 👋</h2><p>أنا واجهتك الشخصية لتنظيم يومك ومهامك. اكتب ملاحظة أو أضف مهمة، واستخدم الميكروفون لإملاء النص إذا كان متصفحك يدعم ذلك.</p></section>
+<div class="grid">
+<div class="tile"><div class="ico">🗓️</div><b>تنظيم اليوم</b><span>رتّب أولوياتك ومواعيدك</span></div>
+<div class="tile"><div class="ico">🎙️</div><b>الأوامر الصوتية</b><span>إملاء صوتي عند دعم المتصفح</span></div>
+<div class="tile"><div class="ico">🧠</div><b>ذاكرة محلية</b><span>يحفظ مهامك على هذا الجهاز</span></div>
+<div class="tile"><div class="ico">📌</div><b>المتابعة</b><span>علّم المهام عند إنجازها</span></div>
+</div>
+<section class="section">
+<h3>💬 مساحة الملاحظات</h3>
+<div class="row"><input id="noteInput" placeholder="اكتب ملاحظة أو فكرة..."><button id="saveNote">حفظ</button><button class="secondary" id="mic" title="إملاء صوتي">🎙️</button></div>
+<div class="hint">الملاحظات تبقى محفوظة في متصفح هذا الجهاز فقط في هذه النسخة.</div>
+<div id="notes" style="margin-top:12px"></div>
+</section>
+<section class="section">
+<h3>✅ مهامي</h3>
+<div class="row"><input id="taskInput" placeholder="مثلاً: أراجع خطة المحتوى"><button id="addTask">إضافة</button></div>
+<div id="tasks" style="margin-top:10px"></div>
+</section>
+<section class="section">
+<h3>🤖 المساعد</h3>
+<div class="chatbox" id="assistant">أهلاً! أنا سكرتيرك الخاص. حالياً هذه نسخة البداية: أستطيع حفظ الملاحظات والمهام على جهازك. ربط الذكاء الاصطناعي والتنفيذ التلقائي سيكون في المرحلة التالية.</div>
+<p class="hint">هذه النسخة لا تتصل بعد بخدمة ذكاء اصطناعي ولا ترسل تذكيرات بالخلفية. لا تضع فيها كلمات مرور أو معلومات حساسة.</p>
+</section>
+<footer>سكرتيري الخاص · إصدار البداية</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let tasks=JSON.parse(localStorage.getItem('sp_tasks')||'[]');
+let notes=JSON.parse(localStorage.getItem('sp_notes')||'[]');
+function save(){localStorage.setItem('sp_tasks',JSON.stringify(tasks));localStorage.setItem('sp_notes',JSON.stringify(notes));}
+function renderTasks(){ $('tasks').innerHTML=''; if(!tasks.length){$('tasks').innerHTML='<div class="hint">ما عندك مهام حالياً. أضف أول مهمة.</div>';return;} tasks.forEach((t,i)=>{const d=document.createElement('div');d.className='task'+(t.done?' done':'');const c=document.createElement('input');c.type='checkbox';c.checked=t.done;c.onchange=()=>{tasks[i].done=c.checked;save();renderTasks()};const s=document.createElement('span');s.textContent=t.text; s.style.flex='1';const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.onclick=()=>{tasks.splice(i,1);save();renderTasks()};d.append(c,s,b);$('tasks').append(d);});}
+function renderNotes(){ $('notes').innerHTML='';if(!notes.length){$('notes').innerHTML='<div class="hint">لا توجد ملاحظات محفوظة.</div>';return;}notes.forEach((n,i)=>{const d=document.createElement('div');d.className='task';const s=document.createElement('span');s.textContent=n;s.style.flex='1';const b=document.createElement('button');b.className='secondary';b.textContent='حذف';b.onclick=()=>{notes.splice(i,1);save();renderNotes()};d.append(s,b);$('notes').append(d);});}
+$('addTask').onclick=()=>{let v=$('taskInput').value.trim();if(!v)return;tasks.unshift({text:v,done:false});$('taskInput').value='';save();renderTasks();};
+$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});
+$('saveNote').onclick=()=>{let v=$('noteInput').value.trim();if(!v)return;notes.unshift(v);$('noteInput').value='';save();renderNotes();};
+$('noteInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('saveNote').click()});
+$('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('assistant').textContent='الإملاء الصوتي غير مدعوم في هذا المتصفح. جرّب فتح التطبيق بمتصفح Chrome.';return;}const r=new SR();r.lang='ar-IQ';r.interimResults=false;r.onresult=e=>{$('noteInput').value=e.results[0][0].transcript};r.onerror=()=>{$('assistant').textContent='لم أتمكن من التقاط الصوت. تأكد من إذن الميكروفون واتصالك.'};r.start();$('assistant').textContent='أستمع إليك الآن... تحدث بوضوح.';};
+renderTasks();renderNotes();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
